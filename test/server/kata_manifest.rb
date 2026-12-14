@@ -115,7 +115,8 @@ class KataManifestTest < TestBase
       'predict' => 'off',
       'revert_red' => 'off',
       'revert_amber' => 'off',
-      'revert_green' => 'off'
+      'revert_green' => 'off',
+      'rag_scheme' => '2020'
     }
     assert_equal expected, actual
   end

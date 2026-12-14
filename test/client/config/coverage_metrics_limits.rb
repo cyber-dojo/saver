@@ -2,7 +2,7 @@
 def metrics
   [
     [ nil ],
-    [ 'test.lines.total'    , '<=', 1072 ],
+    [ 'test.lines.total'    , '<=', 1082 ],
     [ 'test.lines.missed'   , '==',    0 ],
     [ 'test.branches.total' , '<=',    4 ],
     [ 'test.branches.missed', '==',    0 ],

@@ -261,17 +261,16 @@ class Kata_v2
 
   # - - - - - - - - - - - - - - - - - - - - - -
 
+  # Returns the kata's value for the option called name, or the option's
+  # default when the kata's options.json predates that option.
   def option_get(id, name)
     fail_unless_known_option(name)
-    read_options_via_git(id)[name]
+    read_options_via_git(id).fetch(name) { default_options[name] }
   end
 
   def option_set(id, name, value)
     fail_unless_known_option(name)
-    possibles = (name === 'theme') ? ['dark','light'] : ['on', 'off']
-    unless possibles.include?(value)
-      fail "Cannot set theme to #{value}, only to one of #{possibles}"
-    end
+    fail_unless_possible_value(name, value)
     if option_get(id, name) === value
       return
     end
@@ -637,14 +636,6 @@ class Kata_v2
       'events.json'
     else
       kata_id_path(id, events_filename)
-    end
-  end
-
-  # - - - - - - - - - - - - - - - - - - - - - -
-
-  def fail_unless_known_option(name)
-    unless %w( theme colour predict revert_red revert_amber revert_green ).include?(name)
-      fail "Unknown option #{name}"
     end
   end
 

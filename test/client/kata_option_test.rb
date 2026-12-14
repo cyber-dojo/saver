@@ -133,6 +133,32 @@ class KataOptionTest < TestBase
 
   #- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
+  versions_test 'f27960', %w(
+  | kata_option_get('rag_scheme') defaults to '2020'
+  ) do
+    assert_equal '2020', kata_option_get('rag_scheme')
+  end
+
+  version_test 2, 'f27961', %w(
+  | kata_option_set('rag_scheme', 2020|2026) sets the rag_scheme option
+  | kata_option_get('rag_scheme') gets the rag_scheme option
+  ) do
+    kata_option_set('rag_scheme', '2026')
+    assert_equal '2026', kata_option_get('rag_scheme')
+    kata_option_set('rag_scheme', '2020')
+    assert_equal '2020', kata_option_get('rag_scheme')
+  end
+
+  versions_test 'f27962', %w(
+  | kata_option_set('rag_scheme', not-2020-not-2026) raises
+  ) do
+    capture_stdout_stderr {
+      assert_raises { kata_option_set('rag_scheme', '2019') }
+    }
+  end
+
+  #- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
   versions_01_test 'f27863', %w[
   | kata_option_set on v0/v1 kata raises
   ] do

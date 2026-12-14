@@ -2,7 +2,7 @@
 def metrics
   [
     [ nil ],
-    [ 'test_count',    '>=', 403 ],
+    [ 'test_count',    '>=', 409 ],
     [ 'total_time',    '<=',  20 ],
     [ nil ],
     [ 'failure_count', '==',   0 ],
