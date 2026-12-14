@@ -175,6 +175,60 @@ class KataOptionTest < TestBase
 
   #- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
+  # rag_scheme names the colours of the red/amber/green traffic-lights.
+  # 2020 (the default) is more luminous: red #FA1100, amber #ECFB08, green #40FF00.
+  # Its red and green closely match the red and green of other tools.
+  # 2026 is more muted: red #F04422, amber #F8D000, green #20F0B0.
+  # Its green keeps some blue so red/green colour-blind users can tell it from amber.
+
+  version_test 2, 'Ks3960', %w(
+  | kata_option_get('rag_scheme') defaults to '2020'
+  ) do
+    in_kata do |id|
+      assert_equal '2020', kata_option_get(id, 'rag_scheme')
+    end
+  end
+
+  versions_01_test 'Ks3969', %w(
+  | kata_option_get('rag_scheme') defaults to '2020' on pre-existing v0/v1 kata
+  ) do
+    kids = { 0 => 'k5ZTk0', 1 => 'rUqcey' }
+    assert_equal '2020', kata_option_get(kids[version], 'rag_scheme')
+  end
+
+  version_test 2, 'Ks3968', %w(
+  | kata_option_get('rag_scheme') defaults to '2020' on a pre-existing v2 kata
+  | whose options.json has no rag_scheme entry
+  ) do
+    id = 'gXV1Wf' # from test/server/data/almost_full_group.v2.U8Tt6y.tgz
+    assert_equal '2020', kata_option_get(id, 'rag_scheme')
+  end
+
+  version_test 2, 'Ks3961', %w(
+  | kata_option_set('rag_scheme', 2020|2026) sets the rag_scheme option
+  | kata_option_get('rag_scheme') gets the rag_scheme option
+  ) do
+    in_kata do |id|
+      kata_option_set(id, 'rag_scheme', '2026')
+      assert_equal '2026', kata_option_get(id, 'rag_scheme')
+      kata_option_set(id, 'rag_scheme', '2020')
+      assert_equal '2020', kata_option_get(id, 'rag_scheme')
+    end
+  end
+
+  version_test 2, 'Ks3962', %w(
+  | kata_option_set('rag_scheme', not-2020-not-2026) raises
+  | with a message naming rag_scheme and its possible values
+  ) do
+    in_kata do |id|
+      error = assert_raises { kata_option_set(id, 'rag_scheme', '2019') }
+      expected = 'Cannot set rag_scheme to 2019, only to one of ["2020", "2026"]'
+      assert_equal expected, error.message
+    end
+  end
+
+  #- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
   version_test 2, 'Ks3860', %w(
   | kata_option_get(unknown key) raises
   ) do
